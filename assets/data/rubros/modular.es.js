@@ -33,30 +33,32 @@ window.CB_RUBRO = (() => {
   const GRUPOS = [
     ["Herramientas para decidir", [
       ["Configurador de proyecto", "El cliente arma su modelo, elige terminaciones y extras, y ve el resultado al instante.", 2, "cfg", 1],
-      ["Cotizador con PDF", "El cliente se arma el presupuesto solo, a cualquier hora, y te lo manda listo por WhatsApp.", 3, "cfg", 1],
+      ["Cotizador por WhatsApp", "El cliente se arma el presupuesto solo, a cualquier hora, y te lo manda listo por WhatsApp.", 2, "cfg", 1],
       ["Simulador de financiación", "Anticipo, cuotas y plazos a la vista: la duda del precio se resuelve sola.", 2, "fin"],
       ["Calculadora de rentabilidad", "Para alojamientos turísticos: el inversor ve en cuántos años recupera lo invertido.", 2, "ren"],
-      ["Seña online con Mercado Pago", "Reservan un modelo pagando la seña desde la web, sin esperar a nadie.", 3]]],
+      ["Botón de pago de seña", "Un botón que lleva a tu link de pago de Mercado Pago para reservar un modelo sin esperar a nadie.", 1]]],
     ["Catálogo", [
       ["Fichas de modelos", "Una página por modelo con medidas, ambientes, fotos y planos.", 1, "", 1],
-      ["Comparador de modelos", "Hasta tres modelos lado a lado.", 1, "cmp"]]],
+      ["Comparador de modelos", "Hasta tres modelos lado a lado.", 1, "cmp"],
+      ["Ficha técnica en PDF", "Cada modelo con su ficha lista para descargar y compartir.", 1]]],
     ["Confianza", [
       ["Garantías y certificaciones", "Lo que respalda la fabricación, de forma clara.", 1],
       ["Testimonios y video de fábrica", "Clientes reales y el proceso a la vista: confianza antes del primer mensaje.", 1, "", 1],
       ["Preguntas frecuentes", "Responde las dudas antes de que lleguen por mensaje.", 1]]],
     ["Obra", [
       ["Proceso paso a paso", "De la idea a la entrega, explicado con dibujos.", 1],
-      ["Seguimiento de obra", "Línea de tiempo con fotos de cada etapa: el cliente ve cómo avanza su módulo.", 3]]],
+      ["Galería del proceso de fabricación", "Fotos de cada etapa de fabricación, para que se vea cómo se construye un módulo.", 1]]],
     ["Alcance", [
       ["Formulario que califica al cliente", "Terreno, presupuesto y plazo: llegan consultas listas para cotizar.", 2, "", 1],
-      ["Mapa de obras entregadas", "Tu trayectoria a la vista, filtrable por tipo y provincia.", 2],
+      ["Galería de obras entregadas", "Tu trayectoria a la vista, filtrable por tipo y provincia.", 2],
       ["Sección para empresas", "Campamentos, oficinas y desarrollos, con pedido por volumen.", 1],
-      ["Instagram integrado", "Tus últimas obras de Instagram mostradas en la web.", 1],
-      ["Guía del terreno y normativa", "Qué preparar, qué habilitar y una checklist descargable.", 1]]],
+      ["Sección de Instagram", "Botón y grilla con tus mejores obras que llevan directo a tu perfil.", 1],
+      ["Guía del terreno y normativa", "Qué preparar, qué habilitar y una checklist descargable.", 1],
+      ["Agendar visita a fábrica", "El cliente pide día y horario para conocer la fábrica o un modelo, y te llega por WhatsApp.", 1]]],
     ["Base técnica", [
       ["Varios idiomas", "Español, inglés y portugués, con SEO para cada uno.", 2],
-      ["SEO local", "Para aparecer cuando buscan construcción modular en tu zona.", 1],
-      ["Estadísticas de consultas", "Saber qué modelos miran más y de dónde llegan los clientes.", 1]]]
+      ["SEO local e indexación", "Para aparecer en tu zona: la web enviada a Google, Search Console y tu ficha de Google Business.", 1],
+      ["Estadísticas de visitas", "Qué modelos miran más y de dónde llegan los clientes, con Google Analytics o una opción sin cookies, según prefieras.", 1]]]
   ];
   const NIVELES = ['', 'Básico', 'Intermedio', 'Avanzado'];
 

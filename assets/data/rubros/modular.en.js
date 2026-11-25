@@ -32,30 +32,32 @@ window.CB_RUBRO = (() => {
   const GRUPOS = [
     ["Decision tools", [
       ["Project configurator", "Clients build their model, pick finishes and extras, and see the result instantly.", 2, "cfg", 1],
-      ["Quote builder with PDF", "Clients put their own quote together at any hour and send it to you ready on WhatsApp.", 3, "cfg", 1],
+      ["Quote builder", "Clients put their own quote together at any hour and send it to you ready on WhatsApp.", 2, "cfg", 1],
       ["Financing simulator", "Down payment, installments and terms at a glance: the price question answers itself.", 2, "fin"],
       ["ROI calculator", "For tourist rentals: investors see how many years it takes to earn back the investment.", 2, "ren"],
-      ["Online deposit payment", "Clients reserve a model by paying the deposit on the site, without waiting for anyone.", 3]]],
+      ["Deposit payment button", "A button that opens your payment link (such as Mercado Pago) so clients can reserve a model without waiting for anyone.", 1]]],
     ["Catalog", [
       ["Model pages", "One page per model with sizes, rooms, photos and floor plans.", 1, "", 1],
-      ["Model comparison", "Up to three models side by side.", 1, "cmp"]]],
+      ["Model comparison", "Up to three models side by side.", 1, "cmp"],
+      ["Spec sheet PDF", "Each model with a ready-to-download spec sheet to share.", 1]]],
     ["Trust", [
       ["Warranties and certifications", "What backs the manufacturing, stated clearly.", 1],
       ["Testimonials and factory video", "Real clients and the process in plain sight: trust before the first message.", 1, "", 1],
       ["FAQ", "Answers questions before they reach your inbox.", 1]]],
     ["Build", [
       ["Step-by-step process", "From idea to delivery, explained with drawings.", 1],
-      ["Build tracking", "A timeline with photos of each stage: clients watch their module take shape.", 3]]],
+      ["Manufacturing process gallery", "Photos of each stage of fabrication, so people see how a module is built.", 1]]],
     ["Reach", [
       ["Lead-qualifying form", "Land, budget and timeline: inquiries arrive ready to quote.", 2, "", 1],
-      ["Map of delivered projects", "Your track record in plain sight, filterable by type and region.", 2],
+      ["Delivered projects gallery", "Your track record in plain sight, filterable by type and region.", 2],
       ["Business section", "Camps, offices and developments, with bulk orders.", 1],
-      ["Instagram built in", "Your latest Instagram projects shown on the site.", 1],
-      ["Land and regulations guide", "What to prepare, what to permit, plus a downloadable checklist.", 1]]],
+      ["Instagram section", "A button and a grid of your best projects that link straight to your profile.", 1],
+      ["Land and regulations guide", "What to prepare, what to permit, plus a downloadable checklist.", 1],
+      ["Factory visit booking", "Clients ask for a day and time to visit the factory or a model, and it reaches you on WhatsApp.", 1]]],
     ["Technical foundation", [
       ["Multiple languages", "Spanish, English and Portuguese, with SEO for each.", 2],
-      ["Local SEO", "To show up when people search for modular construction in your area.", 1],
-      ["Inquiry analytics", "See which models get the most views and where clients come from.", 1]]]
+      ["Local SEO and indexing", "To show up in your area: the site submitted to Google, Search Console and your Google Business profile.", 1],
+      ["Visitor analytics", "See which models get the most views and where clients come from, with Google Analytics or a cookie-free option, your choice.", 1]]]
   ];
   const NIVELES = ['', 'Basic', 'Intermediate', 'Advanced'];
 
