@@ -349,7 +349,7 @@
 
 /* Hero de «salud y bienestar»: el consultorio aparece suavemente (sin grúa) */
 @media (prefers-reduced-motion: no-preference) {
-  .pr .ph-art--salud .drop, .pr .ph-art--gastro .drop { animation: sube 1s cubic-bezier(.22,.9,.25,1) both; }
+  .pr .ph-art--salud .drop, .pr .ph-art--gastro .drop, .pr .ph-art--inmo .drop { animation: sube 1s cubic-bezier(.22,.9,.25,1) both; }
 }
 @keyframes sube { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -368,6 +368,14 @@
 .pr .ph-art--gastro .win:not(.on) rect { fill: #3A2A22; }
 .pr .ph-art--gastro .win rect { stroke: #7A3B25; }
 .pr .ph-art--gastro .win path:not(.gl) { stroke: #7A3B25; }
+
+/* Inmobiliarias: edificio y casa en azul pizarra */
+.pr .ph-art--inmo {
+  background-image: linear-gradient(rgba(58,80,104,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(58,80,104,.1) 1px,transparent 1px);
+}
+.pr .ph-art--inmo .win:not(.on) rect { fill: #2B3F55; }
+.pr .ph-art--inmo .win rect { stroke: #211D1A; }
+.pr .ph-art--inmo .win path:not(.gl) { stroke: #211D1A; }
 
 /* Preguntas frecuentes de cada propuesta */
 .pr .faq-sec { padding: clamp(36px,6vw,72px) var(--pad); max-width: 1320px; margin: auto; border-top: 1px solid var(--borde); }

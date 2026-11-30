@@ -34,12 +34,13 @@
   }
 
   /* Cada rubro con ilustración propia ubica sus ventanas en otro lugar; el nombre se achica si es largo */
-  const KIND = !fig ? '' : fig.classList.contains('ph-art--salud') ? 'salud' : fig.classList.contains('ph-art--gastro') ? 'gastro' : '';
+  const KIND = !fig ? '' : fig.classList.contains('ph-art--salud') ? 'salud' : fig.classList.contains('ph-art--gastro') ? 'gastro' : fig.classList.contains('ph-art--inmo') ? 'inmo' : '';
   const VENT = {
     salud: [[176, 114, 70, 52], [274, 114, 70, 52], [46, 196, 46, 56], [428, 196, 46, 56], [100, 196, 46, 56], [374, 196, 46, 56]],
+    inmo: [[72, 100, 38, 44], [170, 100, 38, 44], [121, 160, 38, 44], [300, 218, 44, 40], [406, 218, 44, 40]],
     gastro: [[172, 176, 48, 64], [300, 176, 48, 64], [114, 176, 48, 64], [358, 176, 48, 64], [56, 176, 48, 64], [416, 176, 48, 64]]
   }[KIND];
-  if (KIND && emp) $('#cname').setAttribute('font-size', Math.max(11, Math.min(KIND === 'gastro' ? 20 : 17, Math.floor((KIND === 'gastro' ? 520 : 300) / emp.length))));
+  if (KIND && emp) $('#cname').setAttribute('font-size', Math.max(11, Math.min(KIND === 'gastro' ? 20 : 17, Math.floor((KIND === 'gastro' ? 520 : KIND === 'inmo' ? 150 : 300) / emp.length))));
 
   /* Una ventana del contenedor por cada grupo de módulos */
   const NS = 'http://www.w3.org/2000/svg';
