@@ -57,7 +57,7 @@ window.CB_RUBRO = (() => {
     ["Technical foundation", [
       ["Multiple languages", "Spanish, English and Portuguese, with SEO for each.", 2],
       ["Local SEO and indexing", "To show up in your area: the site submitted to Google, Search Console and your Google Business profile.", 1],
-      ["Visitor analytics", "See which models get the most views and where clients come from, with Google Analytics or a cookie-free option, your choice.", 1]]]
+      ["Visitor analytics", "See which models get the most views and where clients come from, with Google Analytics.", 1]]]
   ];
   const NIVELES = ['', 'Basic', 'Intermediate', 'Advanced'];
 

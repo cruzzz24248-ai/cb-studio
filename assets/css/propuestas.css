@@ -349,7 +349,7 @@
 
 /* Hero de «salud y bienestar»: el consultorio aparece suavemente (sin grúa) */
 @media (prefers-reduced-motion: no-preference) {
-  .pr .ph-art--salud .drop, .pr .ph-art--gastro .drop, .pr .ph-art--inmo .drop { animation: sube 1s cubic-bezier(.22,.9,.25,1) both; }
+  .pr .ph-art--salud .drop, .pr .ph-art--gastro .drop { animation: sube 1s cubic-bezier(.22,.9,.25,1) both; }
 }
 @keyframes sube { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -369,13 +369,6 @@
 .pr .ph-art--gastro .win rect { stroke: #7A3B25; }
 .pr .ph-art--gastro .win path:not(.gl) { stroke: #7A3B25; }
 
-/* Inmobiliarias: edificio y casa en azul pizarra */
-.pr .ph-art--inmo {
-  background-image: linear-gradient(rgba(58,80,104,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(58,80,104,.1) 1px,transparent 1px);
-}
-.pr .ph-art--inmo .win:not(.on) rect { fill: #2B3F55; }
-.pr .ph-art--inmo .win rect { stroke: #211D1A; }
-.pr .ph-art--inmo .win path:not(.gl) { stroke: #211D1A; }
 
 /* Preguntas frecuentes de cada propuesta */
 .pr .faq-sec { padding: clamp(36px,6vw,72px) var(--pad); max-width: 1320px; margin: auto; border-top: 1px solid var(--borde); }
@@ -400,13 +393,4 @@
   .pr .tipo, .pr .dgrid .card { animation: sube linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
 }
 
-/* Inmobiliarias: sello «vendido», llave y pin flotando */
-.pr .ph-art--inmo .t-sale { transition: opacity .3s; }
-.pr .ph-art--inmo .t-sold { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(1.7) rotate(-7deg); transition: opacity .25s, transform .5s cubic-bezier(.2,1.5,.4,1); }
-.pr .ph-art--inmo.sold .t-sold { opacity: 1; transform: scale(1) rotate(-7deg); }
-.pr .ph-art--inmo.sold .t-sale { opacity: 0; }
-@keyframes inmo-flt { 50% { transform: translateY(-7px); } }
-.pr .ph-art--inmo .key, .pr .ph-art--inmo .pinp { animation: inmo-flt 4s ease-in-out infinite; }
-.pr .ph-art--inmo .pinp { animation-duration: 3s; animation-delay: -1s; }
-@media (prefers-reduced-motion: reduce) { .pr .ph-art--inmo .key, .pr .ph-art--inmo .pinp { animation: none; } }
 .pr .fv { display: flex; gap: 10px; align-items: center; padding: 8px 0; }

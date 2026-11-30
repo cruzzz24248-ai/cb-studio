@@ -585,17 +585,19 @@ textarea.form-input { min-height: 8.5rem; resize: vertical; line-height: 1.6; }
 @media (hover: hover) and (pointer: fine) { .included-item:hover { translate: 0 -5px; box-shadow: 0 22px 40px rgba(33,29,26,.12); } }
 .included-grid:not(.included-grid--4) .included-item:nth-child(1),
 .included-grid:not(.included-grid--4) .included-item:nth-child(6),
-.included-grid:not(.included-grid--4) .included-item:nth-child(9) { grid-column: span 2; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.2rem; align-items: center; align-content: center; }
+.included-grid:not(.included-grid--4) .included-item:nth-child(7),
+.included-grid:not(.included-grid--4) .included-item:nth-child(8) { grid-column: span 2; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.2rem; align-items: center; align-content: center; }
 .included-grid:not(.included-grid--4) .included-item:nth-child(1) .included-ico,
 .included-grid:not(.included-grid--4) .included-item:nth-child(6) .included-ico,
-.included-grid:not(.included-grid--4) .included-item:nth-child(9) .included-ico { grid-row: span 2; margin-bottom: 0; }
+.included-grid:not(.included-grid--4) .included-item:nth-child(7) .included-ico,
+.included-grid:not(.included-grid--4) .included-item:nth-child(8) .included-ico { grid-row: span 2; margin-bottom: 0; }
 .included-grid:not(.included-grid--4) .included-item:nth-child(1) { background: var(--walnut); border-color: var(--walnut); color: var(--ivory); }
 .included-grid:not(.included-grid--4) .included-item:nth-child(1) .included-ico { color: #E3C9A6; }
 .included-grid:not(.included-grid--4) .included-item:nth-child(1) p { color: rgba(245,241,233,.84); }
 .included-grid:not(.included-grid--4) .included-item:nth-child(6) { background: var(--sand); border-color: var(--sand); }
-.included-grid:not(.included-grid--4) .included-item:nth-child(6) p, .included-grid:not(.included-grid--4) .included-item:nth-child(9) p { color: rgba(33,29,26,.82); }
-.included-grid:not(.included-grid--4) .included-item:nth-child(9) { background: var(--sage); border-color: var(--sage); color: var(--espresso); }
-.included-grid:not(.included-grid--4) .included-item:nth-child(9) .included-ico { color: var(--espresso); }
+.included-grid:not(.included-grid--4) .included-item:nth-child(6) p, .included-grid:not(.included-grid--4) .included-item:nth-child(8) p { color: rgba(33,29,26,.82); }
+.included-grid:not(.included-grid--4) .included-item:nth-child(8) { background: var(--sage); border-color: var(--sage); color: var(--espresso); }
+.included-grid:not(.included-grid--4) .included-item:nth-child(8) .included-ico { color: var(--espresso); }
 .included-note, .included-foot { max-width: 62ch; color: var(--ink-2); font-size: .92rem; line-height: 1.6; }
 .included-foot { margin-top: clamp(1.4rem, 2.5vw, 2rem); }
 .included-panel { margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.5rem, 3vw, 2.4rem); background: var(--espresso); color: var(--ivory); border-radius: 10px; }
@@ -629,20 +631,9 @@ textarea.form-input { min-height: 8.5rem; resize: vertical; line-height: 1.6; }
 .prop-art--gastro .g-wall { fill: #F6E7D4; stroke: #7A3B25; stroke-width: 2; }
 .prop-art--gastro .g-sign, .prop-art--gastro .g-a { fill: #B5482F; }
 .prop-art--gastro .g-b { fill: #FFF4E6; }
-.prop-art--inmo { background: #DDE6EE; }
-.prop-art--inmo .h-wall { fill: #F7FAFC; stroke: #2B3F55; stroke-width: 2; }
-.prop-art--inmo .h-roof { fill: #3A5068; }
-.prop-art--inmo .c-win { fill: #2B3F55; }
-.prop-art--inmo .h-door { fill: #DDE6EE; stroke: #2B3F55; stroke-width: 2; }
-.prop-art--inmo .c-ground { stroke: #2B3F55; }
 .prop-art--gastro .c-win { fill: #3A2A22; }
 .prop-art--gastro .g-door { fill: #6B7A3E; stroke: #7A3B25; stroke-width: 2; }
 .prop-art--gastro .c-ground { stroke: #7A3B25; }
 
 @media (max-width: 640px) { .props-list { grid-template-columns: 1fr; } }
-/* inmobiliarias: al pasar el mouse el cartel pasa a «vendido» */
-.prop-art--inmo .t-sale { transition: opacity .3s; }
-.prop-art--inmo .t-sold { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(1.5) rotate(-7deg); transition: opacity .25s, transform .5s cubic-bezier(.2,1.5,.4,1); }
-.prop-card--feature:hover .prop-art--inmo .t-sold, .prop-card--feature:focus-visible .prop-art--inmo .t-sold { opacity: 1; transform: scale(1) rotate(-7deg); }
-.prop-card--feature:hover .prop-art--inmo .t-sale, .prop-card--feature:focus-visible .prop-art--inmo .t-sale { opacity: 0; }
 @media (max-width: 1180px) { .prop-card--feature:nth-child(n) { rotate: none; translate: none; } }

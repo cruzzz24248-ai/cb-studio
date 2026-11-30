@@ -57,7 +57,7 @@ window.CB_RUBRO = (() => {
     ["Base técnica", [
       ["Vários idiomas", "Espanhol, inglês e português, com SEO para cada um.", 2],
       ["SEO local e indexação", "Para aparecer na sua região: o site enviado ao Google, Search Console e seu perfil no Google Meu Negócio.", 1],
-      ["Estatísticas de visitas", "Quais modelos mais são vistos e de onde vêm os clientes, com Google Analytics ou uma opção sem cookies, à sua escolha.", 1]]]
+      ["Estatísticas de visitas", "Quais modelos mais são vistos e de onde vêm os clientes, com Google Analytics.", 1]]]
   ];
   const NIVELES = ['', 'Básico', 'Intermediário', 'Avançado'];
 
