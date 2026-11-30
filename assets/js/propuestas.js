@@ -41,14 +41,46 @@
     gastro: [[172, 176, 48, 64], [300, 176, 48, 64], [114, 176, 48, 64], [358, 176, 48, 64], [56, 176, 48, 64], [416, 176, 48, 64]]
   }[KIND];
   if (KIND && emp) $('#cname').setAttribute('font-size', Math.max(11, Math.min(KIND === 'gastro' ? 20 : 17, Math.floor((KIND === 'gastro' ? 520 : KIND === 'inmo' ? 70 : 300) / emp.length))));
-  /* Inmobiliarias: el nombre va en el cartel; si es largo se parte en dos renglones */
-  if (KIND === 'inmo' && emp) {
-    const t = $('#cname'); let ls = [emp];
-    if (emp.length > 11) { const m = emp.length / 2; let i = -1, best = 99; [...emp].forEach((c, k) => { if (c === ' ' && Math.abs(k - m) < best) { best = Math.abs(k - m); i = k; } }); if (i > 0) ls = [emp.slice(0, i), emp.slice(i + 1)]; }
-    const L = Math.max(...ls.map((s) => s.length)), z = Math.max(8, Math.min(15, Math.floor(82 / (L * .56))));
-    t.textContent = '';
-    ls.forEach((s, k) => { const sp = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); sp.setAttribute('x', 474); sp.setAttribute('y', ls.length > 1 ? 218 + k * 15 : 227); sp.textContent = s; t.appendChild(sp); });
-    t.setAttribute('font-size', z);
+  /* Inmobiliarias: el nombre del cartel se mide y se acomoda para que siempre entre
+     (un renglón; si no entra, dos; si aún no, se achica; una palabra enorme se comprime) */
+  if (KIND === 'inmo') {
+    const t = $('#cname'), NS = 'http://www.w3.org/2000/svg', X = 474, CY = 221, MAXW = 78;
+    const nombre = (emp || t.textContent).replace(/\s+/g, ' ').trim();
+    const pon = (ls, z, squeeze) => {
+      t.textContent = '';
+      t.setAttribute('font-size', z);
+      ls.forEach((s, k) => {
+        const sp = document.createElementNS(NS, 'tspan');
+        sp.setAttribute('x', X);
+        sp.setAttribute('y', (CY + z * .35 + (k - (ls.length - 1) / 2) * 1.05 * z).toFixed(1));
+        sp.textContent = s;
+        if (squeeze) { sp.setAttribute('textLength', MAXW); sp.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+        t.appendChild(sp);
+      });
+      return Math.max(...[...t.children].map((n) => n.getComputedTextLength()));
+    };
+    const partir = () => {
+      let best = null, bm = 1e9;
+      [...nombre].forEach((c, k) => { if (c === ' ') { const m = Math.max(k, nombre.length - k - 1); if (m < bm) { bm = m; best = [nombre.slice(0, k), nombre.slice(k + 1)]; } } });
+      return best;
+    };
+    const tres = (z) => {
+      const pal = nombre.split(' '), ls = [''];
+      for (const w of pal) {
+        const c = ls[ls.length - 1] ? ls[ls.length - 1] + ' ' + w : w;
+        if (pon([c], z) <= MAXW) ls[ls.length - 1] = c; else if (ls[ls.length - 1]) ls.push(w); else return null;
+      }
+      return ls.length <= 3 && ls.length * 1.05 * z <= 32 && pon(ls, z) <= MAXW ? ls : null;
+    };
+    const ajustar = () => {
+      for (let z = 15; z >= 11; z -= .5) if (pon([nombre], z) <= MAXW) return;
+      const dos = partir();
+      if (dos) for (let z = 15; z >= 8; z -= .5) if (pon(dos, z) <= MAXW) return;
+      for (let z = 11; z >= 8; z -= .5) if (tres(z)) return;
+      pon([nombre], 8, true);
+    };
+    ajustar();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
   }
 
   /* Una ventana del contenedor por cada grupo de módulos */
