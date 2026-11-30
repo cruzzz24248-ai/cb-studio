@@ -14,7 +14,13 @@ window.CB_RUBRO = (() => {
     send: 'Enviar mi selección por WhatsApp',
     send0: 'Pedir recomendación por WhatsApp',
     min: 'No hace falta elegir: podés enviarla así y te recomendamos los módulos más útiles para tu inmobiliaria.',
-    msg0: (nom, emp, nota) => `Hola, soy ${nom} de ${emp}. Vi la propuesta de web para inmobiliarias y todavía no elegí módulos. ¿Me recomendás cuáles tendrían más sentido para nosotros y me armás una maqueta?` + (nota ? `\n\n${nota}` : '')
+    msg0: (nom, emp, nota) => `Hola, soy ${nom} de ${emp}. Vi la propuesta de web para inmobiliarias y todavía no elegí módulos. ¿Me recomendás cuáles tendrían más sentido para nosotros y me armás una maqueta?` + (nota ? `\n\n${nota}` : ''),
+    tiposT: 'Una web que muestra cada propiedad',
+    tiposP: 'Casas, departamentos, terrenos, locales y emprendimientos: cada tipo merece su propio recorrido en la web.',
+    tipos: [['Casas', 'Con jardín, cochera y cartel de venta'], ['Departamentos', 'Con balcón, ficha y consulta directa'], ['Terrenos', 'Lotes con medidas y ubicación'], ['Locales', 'Comerciales, para alquilar o vender'], ['Emprendimientos', 'Pozo y obra con avance']],
+    demosT: 'Probá lo que vería tu cliente',
+    demosP: 'Tres herramientas que pueden vivir en tu web. Tocá y jugá con los valores.',
+    cards: [['bus', 'Buscador con filtros', 'Elegí operación, tipo y zona y mirá las propiedades al instante.'], ['fin', 'Simulador de cuotas', 'Mové anticipo y cuotas y mirá cuánto se paga por mes.'], ['fav', 'Favoritos y compartir', 'Guardá propiedades con un toque y compartilas por WhatsApp.']]
   };
 
   /* nivel: 1 básico, 2 intermedio, 3 avanzado · 5.º valor = 1 si es de «lo más pedido» */
@@ -60,6 +66,10 @@ window.CB_RUBRO = (() => {
       const P = +$('#p').value, q = +$('#q').value, n = +$('#n').value, s = P * (1 - q / 100), i = 0.01;
       $('#p-o').textContent = usd(P); $('#q-o').textContent = q + '%'; $('#n-o').textContent = n;
       $('#res').innerHTML = `Anticipo <b>${usd(P * q / 100)}</b><br>Cuota mensual <b>${usd(s * i / (1 - Math.pow(1 + i, -n)))}</b><br><small>Interés de ejemplo: 1% mensual</small>`;
+    }],
+    fav: ['Tus favoritas', () => PROPS.map((p, i) => `<label class="fv"><input type="checkbox" value="${i}"> ♥ ${p[0]} <small>${p[3]} · ${usd(p[4])}</small></label>`).join('') + '<p class="res" id="res"></p>', () => {
+      const n = [...document.querySelectorAll('.fv input:checked')].map(i => PROPS[+i.value][0]);
+      $('#res').innerHTML = n.length ? `Guardaste <b>${n.length}</b><br><a href="https://wa.me/?text=${encodeURIComponent('Mirá estas propiedades:\n' + n.join('\n'))}" target="_blank" rel="noopener">Compartir por WhatsApp</a>` : 'Tocá un corazón para guardar';
     }]
   };
 

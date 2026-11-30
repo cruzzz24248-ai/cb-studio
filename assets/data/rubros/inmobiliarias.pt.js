@@ -14,7 +14,14 @@ window.CB_RUBRO = (() => {
     send: 'Enviar minha seleção pelo WhatsApp',
     send0: 'Pedir recomendação pelo WhatsApp',
     min: 'Não precisa escolher: pode enviar assim e recomendamos os módulos mais úteis para a sua imobiliária.',
-    msg0: (nom, emp, nota) => `Olá, sou ${nom} da ${emp}. Vi a proposta de site para imobiliárias e ainda não escolhi módulos. Podem me recomendar quais fazem mais sentido para nós e montar uma maquete?` + (nota ? `\n\n${nota}` : '')
+    msg0: (nom, emp, nota) => `Olá, sou ${nom} da ${emp}. Vi a proposta de site para imobiliárias e ainda não escolhi módulos. Podem me recomendar quais fazem mais sentido para nós e montar uma maquete?` + (nota ? `\n\n${nota}` : ''),
+    sg: { v: 'VENDE-SE', a: 'ALUGA-SE', p: 'NA PLANTA', l: 'LOJA' },
+    tiposT: 'Um site que mostra cada imóvel',
+    tiposP: 'Casas, apartamentos, terrenos, lojas e lançamentos: cada tipo merece o seu próprio caminho no site.',
+    tipos: [['Casas', 'Com jardim, garagem e placa de venda'], ['Apartamentos', 'Com varanda, ficha e contato direto'], ['Terrenos', 'Lotes com medidas e localização'], ['Lojas', 'Comerciais, para alugar ou vender'], ['Lançamentos', 'Na planta e em obra, com andamento']],
+    demosT: 'Teste o que o seu cliente veria',
+    demosP: 'Três ferramentas que podem viver no seu site. Toque e brinque com os valores.',
+    cards: [['bus', 'Busca com filtros', 'Escolha operação, tipo e região e veja os imóveis na hora.'], ['fin', 'Simulador de parcelas', 'Mexa na entrada e nas parcelas e veja quanto fica por mês.'], ['fav', 'Favoritos e compartilhar', 'Salve imóveis com um toque e compartilhe pelo WhatsApp.']]
   };
 
   const GRUPOS = [
@@ -59,6 +66,10 @@ window.CB_RUBRO = (() => {
       const P = +$('#p').value, q = +$('#q').value, n = +$('#n').value, s = P * (1 - q / 100), i = 0.01;
       $('#p-o').textContent = usd(P); $('#q-o').textContent = q + '%'; $('#n-o').textContent = n;
       $('#res').innerHTML = `Entrada <b>${usd(P * q / 100)}</b><br>Parcela mensal <b>${usd(s * i / (1 - Math.pow(1 + i, -n)))}</b><br><small>Juros de exemplo: 1% ao mês</small>`;
+    }],
+    fav: ['Seus favoritos', () => PROPS.map((p, i) => `<label class="fv"><input type="checkbox" value="${i}"> ♥ ${p[0]} <small>${p[3]} · ${usd(p[4])}</small></label>`).join('') + '<p class="res" id="res"></p>', () => {
+      const n = [...document.querySelectorAll('.fv input:checked')].map(i => PROPS[+i.value][0]);
+      $('#res').innerHTML = n.length ? `Você salvou <b>${n.length}</b><br><a href="https://wa.me/?text=${encodeURIComponent('Olha esses imóveis:\n' + n.join('\n'))}" target="_blank" rel="noopener">Compartilhar pelo WhatsApp</a>` : 'Toque num coração para salvar';
     }]
   };
 

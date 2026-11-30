@@ -14,7 +14,14 @@ window.CB_RUBRO = (() => {
     send: 'Send my selection on WhatsApp',
     send0: 'Ask for recommendations on WhatsApp',
     min: 'No need to pick: you can send it as is and we’ll recommend the most useful modules for your agency.',
-    msg0: (nom, emp, nota) => `Hi, I’m ${nom} from ${emp}. I saw the real estate website proposal and haven’t picked modules yet. Could you recommend which ones make the most sense for us and put together a mockup?` + (nota ? `\n\n${nota}` : '')
+    msg0: (nom, emp, nota) => `Hi, I’m ${nom} from ${emp}. I saw the real estate website proposal and haven’t picked modules yet. Could you recommend which ones make the most sense for us and put together a mockup?` + (nota ? `\n\n${nota}` : ''),
+    sg: { v: 'FOR SALE', a: 'FOR RENT', p: 'OFF-PLAN', l: 'SHOP' },
+    tiposT: 'A website that shows every property',
+    tiposP: 'Houses, apartments, land, shops and new developments: each type deserves its own path on the site.',
+    tipos: [['Houses', 'With garden, garage and for-sale sign'], ['Apartments', 'With balcony, listing page and direct inquiry'], ['Land', 'Lots with sizes and location'], ['Shops', 'Commercial, for rent or sale'], ['New developments', 'Off-plan and under construction, with progress']],
+    demosT: 'Try what your customer would see',
+    demosP: 'Three tools that can live on your site. Tap and play with the values.',
+    cards: [['bus', 'Search with filters', 'Pick operation, type and area and see properties instantly.'], ['fin', 'Payment simulator', 'Move down payment and installments and see the monthly cost.'], ['fav', 'Favorites and sharing', 'Save properties with one tap and share them on WhatsApp.']]
   };
 
   const GRUPOS = [
@@ -59,6 +66,10 @@ window.CB_RUBRO = (() => {
       const P = +$('#p').value, q = +$('#q').value, n = +$('#n').value, s = P * (1 - q / 100), i = 0.01;
       $('#p-o').textContent = usd(P); $('#q-o').textContent = q + '%'; $('#n-o').textContent = n;
       $('#res').innerHTML = `Down payment <b>${usd(P * q / 100)}</b><br>Monthly installment <b>${usd(s * i / (1 - Math.pow(1 + i, -n)))}</b><br><small>Example interest: 1% per month</small>`;
+    }],
+    fav: ['Your favorites', () => PROPS.map((p, i) => `<label class="fv"><input type="checkbox" value="${i}"> ♥ ${p[0]} <small>${p[3]} · ${usd(p[4])}</small></label>`).join('') + '<p class="res" id="res"></p>', () => {
+      const n = [...document.querySelectorAll('.fv input:checked')].map(i => PROPS[+i.value][0]);
+      $('#res').innerHTML = n.length ? `Saved <b>${n.length}</b><br><a href="https://wa.me/?text=${encodeURIComponent('Check out these properties:\n' + n.join('\n'))}" target="_blank" rel="noopener">Share on WhatsApp</a>` : 'Tap a heart to save';
     }]
   };
 
