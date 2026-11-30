@@ -362,17 +362,20 @@ img { display: block; height: auto; }
 .props-steps li { position: relative; padding: 1.1rem 0 0 2.4rem; counter-increment: paso; color: rgba(224,212,198,.85); font-size: .95rem; line-height: 1.5; }
 .props-steps li::before { content: counter(paso); position: absolute; left: 0; top: .85rem; color: #D9BC95; font: italic 400 1.6rem/1 var(--serif); }
 .props-steps b { color: var(--ivory); font-weight: 600; }
-.props-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); padding-top: .9rem; }
+.props-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.6vw, 1.5rem); padding-top: 1.1rem; }
+@media (max-width: 1180px) { .props-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .prop-card--feature:nth-child(n) { rotate: none; translate: none; } }
 .prop-card { display: grid; transition: rotate .5s var(--ease-out), translate .5s var(--ease-out), box-shadow .4s ease, border-color .25s ease, background-color .25s ease; }
 .prop-card--feature { grid-template-rows: auto 1fr; overflow: hidden; background: var(--paper-card); color: var(--espresso); border: 1px solid var(--sand); border-radius: 6px; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
-.prop-card--feature:nth-child(1) { rotate: -2.4deg; translate: 0 .7rem; }
-.prop-card--feature:nth-child(2) { translate: 0 -.9rem; }
-.prop-card--feature:nth-child(3) { rotate: 2.4deg; translate: 0 .7rem; }
-.prop-art { width: 100%; height: auto; padding: 1.4rem 1.4rem 0; background: var(--paper-soft); border-bottom: 1px solid var(--sand); }
-.prop-body { display: grid; align-content: start; justify-items: start; gap: .9rem; padding: 1.3rem 1.4rem 1.5rem; }
+.prop-card--feature:nth-child(1) { rotate: -1.6deg; translate: 0 .6rem; }
+.prop-card--feature:nth-child(2) { rotate: .8deg; translate: 0 -.6rem; }
+.prop-card--feature:nth-child(3) { rotate: -.8deg; translate: 0 .6rem; }
+.prop-card--feature:nth-child(4) { rotate: 1.6deg; translate: 0 -.6rem; }
+.prop-art { width: 100%; height: auto; aspect-ratio: 520 / 330; padding: 1.1rem 1.1rem 0; background: var(--paper-soft); border-bottom: 1px solid var(--sand); }
+.prop-body { display: grid; grid-template-rows: auto auto 1fr; justify-items: start; gap: .9rem; padding: 1.3rem 1.4rem 1.5rem; }
 .prop-body h3, .prop-open-text h3 { font: 400 clamp(1.35rem, 2vw, 1.7rem)/1.15 var(--serif); letter-spacing: -.03em; }
 .prop-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
 .prop-chips li { padding: .28rem .75rem; border: 1px solid var(--sand); border-radius: 50px; color: var(--ink-2); font-size: .72rem; }
+.prop-body .prop-go { align-self: end; }
 .prop-go { color: var(--walnut); font-size: .76rem; font-weight: 600; transition: letter-spacing .3s ease; }
 .prop-card--open { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 2rem; margin-top: .6rem; padding: 1.3rem 1.6rem; border: 1px dashed rgba(177,138,98,.7); border-radius: 6px; }
 .prop-card--open .prop-go { color: #D9BC95; }
@@ -403,7 +406,7 @@ img { display: block; height: auto; }
 }
 @media (max-width: 700px) {
   .props-head .btn-primary { width: auto; }
-  .props-list { grid-template-columns: 1fr; }
+  .props-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prop-card--open { grid-template-columns: 1fr; }
 }
 
@@ -635,3 +638,11 @@ textarea.form-input { min-height: 8.5rem; resize: vertical; line-height: 1.6; }
 .prop-art--gastro .c-win { fill: #3A2A22; }
 .prop-art--gastro .g-door { fill: #6B7A3E; stroke: #7A3B25; stroke-width: 2; }
 .prop-art--gastro .c-ground { stroke: #7A3B25; }
+
+@media (max-width: 640px) { .props-list { grid-template-columns: 1fr; } }
+/* inmobiliarias: al pasar el mouse el cartel pasa a «vendido» */
+.prop-art--inmo .t-sale { transition: opacity .3s; }
+.prop-art--inmo .t-sold { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(1.5) rotate(-7deg); transition: opacity .25s, transform .5s cubic-bezier(.2,1.5,.4,1); }
+.prop-card--feature:hover .prop-art--inmo .t-sold, .prop-card--feature:focus-visible .prop-art--inmo .t-sold { opacity: 1; transform: scale(1) rotate(-7deg); }
+.prop-card--feature:hover .prop-art--inmo .t-sale, .prop-card--feature:focus-visible .prop-art--inmo .t-sale { opacity: 0; }
+@media (max-width: 1180px) { .prop-card--feature:nth-child(n) { rotate: none; translate: none; } }
