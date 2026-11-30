@@ -408,3 +408,28 @@
 .pr .ph--centro .ph-art { width: min(720px,100%); margin-top: clamp(20px,4vw,40px); padding: 0; gap: 12px; background: none; -webkit-mask-image: none; mask-image: none; }
 .pr .ph--centro .ph-art svg { overflow: hidden; }
 .pr .ph--centro .ph-art figcaption { order: -1; justify-self: center; padding: 6px 14px; border: 1px solid var(--borde); border-radius: 999px; background: var(--tarjeta); font-size: .85rem; color: var(--suave); }
+
+/* Hero de construcción modular en celular: compacto para que entre todo en el primer vistazo */
+@media (max-width: 600px) {
+  .pr .ph--centro { padding-top: 20px; }
+  .pr .ph--centro .ph-text .crumb { margin-bottom: 10px; font-size: .72rem; }
+  .pr .ph--centro h1 { font-size: 1.8rem; }
+  .pr .ph--centro .ph-text .sub { margin-top: 12px; font-size: .95rem; line-height: 1.5; }
+  .pr .ph--centro .ph-cta { flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; }
+  .pr .ph--centro .ph-cta .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; font-size: .95rem; white-space: nowrap; }
+  .pr .ph--centro .ph-link { font-size: .95rem; white-space: nowrap; }
+  .pr .ph--centro .pts { gap: 2px 12px; margin-top: 12px; font-size: .74rem; }
+  .pr .ph--centro .ph-art { margin-top: 12px; gap: 8px; }
+  .pr .ph--centro .ph-art figcaption { padding: 4px 12px; font-size: .78rem; }
+}
+
+/* Hero a pantalla completa (celular y computadora): ocupa justo el primer vistazo y no deja ver la sección que sigue.
+   El texto se centra en el espacio libre y el container se achica si falta alto, siempre apoyado en el piso. */
+.pr .ph--centro { height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 480px; box-sizing: border-box; padding-top: clamp(12px,3vh,48px); }
+.pr .ph--centro .ph-text { flex: none; margin: auto 0; }
+.pr .ph--centro .ph-art { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; width: min(960px,100%); margin-top: clamp(8px,2vh,24px); }
+.pr .ph--centro .ph-art svg { flex: 0 1 auto; min-height: 120px; width: 100%; height: auto; }
+@media (min-width: 601px) {
+  .pr .ph--centro h1 { font-size: clamp(1.75rem, min(5.2vw, 6.2vh), 3.6rem); }
+  .pr .ph--centro .ph-text .sub { font-size: clamp(.95rem, 2.3vh, 1.2rem); }
+}
